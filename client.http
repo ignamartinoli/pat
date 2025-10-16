@@ -1,0 +1,39 @@
+### Base variables
+
+@contentType = application/json
+@host = {{hostname}}:{{port}}
+@hostname = localhost
+@port = 8080
+@url = http://{{host}}/api/v1
+
+
+### Create a new user
+
+# @name USER_ID
+
+POST {{url}}/users HTTP/1.1
+Content-Type: {{contentType}}
+
+
+### Create a personal access token for that user
+
+POST {{url}}/users/{{USER_ID.response.body.id}}/personal_access_token HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "expiresInDays": 30,
+  "name": "CLI token"
+}
+
+
+### List all tokens for that user
+
+# @name TOKEN_IDS
+
+GET {{url}}/users/{{USER_ID.response.body.id}}/personal_access_token HTTP/1.1
+Accept: {{contentType}}
+
+
+### Delete a token for that user
+
+DELETE {{url}}/users/{{USER_ID.response.body.id}}/personal_access_token/7 HTTP/1.1
